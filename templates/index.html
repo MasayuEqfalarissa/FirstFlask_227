@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask Form Lucu 💕</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <div class="card">
+        <h1>Haiii !!! 💖</h1>
+        <p class="subtitle">Isi dulu yaa ✨</p>
+
+        <form method="POST">
+            <input 
+                type="text" 
+                name="nama" 
+                placeholder="Nama kamu..."
+                required
+            >
+
+            <textarea 
+                name="pesan" 
+                placeholder="Tulis pesan kamu..."
+                required
+            ></textarea>
+
+            <button type="submit">Kirim 💕</button>
+        </form>
+
+        {% if nama and pesan %}
+            <div class="hasil">
+                <p><strong>Nama:</strong> {{ nama }}</p>
+                <p><strong>Pesan:</strong> {{ pesan }}</p>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
